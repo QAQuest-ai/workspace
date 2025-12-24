@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrainerFlow Pro - UI Sample</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d9ff;
+            --primary-dark: #00b8d4;
+            --secondary: #7c3aed;
+            --accent: #a78bfa;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark-bg: #0a0e27;
+            --dark-card: #1a1f3a;
+            --dark-border: #2d3748;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #9ca3af;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--dark-card);
+            border-bottom: 1px solid var(--dark-border);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 32px rgba(0, 217, 255, 0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #b0b0b0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), #6d28d9);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        /* Page Section */
+        .page-section {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            color: #e0e0e0;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        /* Auth Forms */
+        .auth-container {
+            max-width: 450px;
+            margin: 40px auto;
+            background: var(--dark-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--dark-border);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.1);
+        }
+
+        .auth-container h2 {
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #b0b0b0;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--dark-border);
+            background: rgba(0, 217, 255, 0.05);
+            color: #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group select::placeholder {
+            color: #666;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(0, 217, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.2);
+        }
+
+        .form-group.radio {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .form-group button {
+            width: 100%;
+        }
+
+        .form-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .form-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--dark-card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--dark-border);
+            box-shadow: 0 8px 16px rgba(0, 217, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 16px 32px rgba(0, 217, 255, 0.2);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        /* Trainer Grid */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .trainer-card {
+            background: var(--dark-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--dark-border);
+            box-shadow: 0 8px 16px rgba(0, 217, 255, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .trainer-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.3);
+            border-color: var(--primary);
+            transform: translateY(-8px);
+        }
+
+        .trainer-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+
+        .trainer-info {
+            padding: 20px;
+        }
+
+        .trainer-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #e0e0e0;
+        }
+
+        .trainer-info .specialty {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .trainer-info .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #b0b0b0;
+        }
+
+        .star {
+            color: var(--warning);
+        }
+
+        .trainer-info .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .trainer-info .description {
+            font-size: 13px;
+            color: #909090;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .trainer-info .btn {
+            width: 100%;
+        }
+
+        /* Gamification Badge */
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(124, 58, 237, 0.2));
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .points-display {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .search-container input,
+        .search-container select {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border: 1px solid var(--dark-border);
+            background: var(--dark-card);
+            color: #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .search-container input:focus,
+        .search-container select:focus {
+            border-color: var(--primary);
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .search-container .btn {
+            min-width: 120px;
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--dark-border);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--dark-border);
+            padding-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #e0e0e0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #b0b0b0;
+        }
+
+        /* Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .dashboard-card {
+            background: var(--dark-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--dark-border);
+            box-shadow: 0 8px 16px rgba(0, 217, 255, 0.1);
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+
+        .stat {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #909090;
+            margin-top: 5px;
+        }
+
+        /* Chat */
+        .chat-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            height: 600px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .chat-list {
+            border-right: 1px solid var(--gray-200);
+            overflow-y: auto;
+        }
+
+        .chat-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray-100);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-item:hover {
+            background: var(--gray-50);
+        }
+
+        .chat-item.active {
+            background: var(--gray-100);
+            border-left: 4px solid var(--primary);
+        }
+
+        .chat-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .chat-item-message {
+            font-size: 12px;
+            color: var(--gray-600);
+        }
+
+        .chat-window {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray-200);
+            font-weight: 600;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .message.sent {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px;
+            border-radius: 8px;
+            word-wrap: break-word;
+        }
+
+        .message.received .message-content {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .message.sent .message-content {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+        }
+
+        .chat-input-area button {
+            padding: 10px 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .trainers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-list {
+                border-right: none;
+                border-bottom: 1px solid var(--gray-200);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--gray-200);
+            margin: 30px 0 20px 0;
+        }
+
+        .tab-btn {
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray-600);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Session List */
+        .session-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .session-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .session-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .session-info p {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .session-status {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .status-upcoming {
+            color: var(--warning);
+        }
+
+        .status-completed {
+            color: var(--success);
+        }
+
+        /* Divider */
+        .divider {
+            margin: 40px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--gray-600);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--gray-900);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">🏋️ TrainerFlow Pro</div>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('discover')">Discover</a></li>
+                    <li><a onclick="showPage('dashboard')">Dashboard</a></li>
+                    <li><a onclick="showPage('chat')">Chat</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+                    <button class="btn btn-secondary btn-sm" onclick="showPage('login')">Login</button>
+                    <button class="btn btn-primary btn-sm" onclick="showPage('signup')">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="container">
+                <h1>Find Your Perfect Fitness Trainer</h1>
+                <p>Connect with certified trainers, book sessions, and achieve your fitness goals</p>
+                <button class="btn btn-primary" onclick="showPage('discover')">Explore Trainers</button>
+            </div>
+        </div>
+
+        <div class="container divider">
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>🎯 Expert Trainers</h3>
+                    <p>Access to certified fitness professionals specializing in various disciplines</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>📅 Easy Booking</h3>
+                    <p>Schedule sessions at your convenience with flexible time slots</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>💬 Real-time Chat</h3>
+                    <p>Stay connected with your trainer between sessions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Page -->
+    <section id="signup" class="page-section">
+        <div class="container">
+            <div class="auth-container">
+                <h2>Create Account</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label>I want to be a</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="role" value="customer" checked>
+                                Customer (Find Trainers)
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="role" value="trainer">
+                                Trainer (Offer Sessions)
+                            </label>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="showPage('dashboard')">Sign Up</button>
+                </form>
+                <div class="form-link">
+                    Already have account? <a onclick="showPage('login')">Login</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="page-section">
+        <div class="container">
+            <div class="auth-container">
+                <h2>Welcome Back</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="showPage('discover')">Login</button>
+                </form>
+                <div class="form-link">
+                    Don't have account? <a onclick="showPage('signup')">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discover Trainers -->
+    <section id="discover" class="page-section">
+        <div class="container">
+            <h2>Discover Trainers</h2>
+            
+            <div class="search-container">
+                <input type="text" placeholder="Search trainer name...">
+                <select>
+                    <option>All Specialties</option>
+                    <option>Weight Loss</option>
+                    <option>Muscle Building</option>
+                    <option>Yoga</option>
+                    <option>CrossFit</option>
+                    <option>HIIT</option>
+                </select>
+                <select>
+                    <option>Price: Any</option>
+                    <option>₹500-1200/hr</option>
+                    <option>₹1200-2500/hr</option>
+                    <option>₹2500+/hr</option>
+                </select>
+                <button class="btn btn-primary">Search</button>
+            </div>
+
+            <div class="trainers-grid">
+                <!-- Trainer 1 -->
+                <div class="trainer-card" onclick="openBooking('John Smith')">
+                    <div class="trainer-image">💪</div>
+                    <div class="trainer-info">
+                        <div class="badge">⭐ Verified Expert</div>
+                        <h3>John Smith</h3>
+                        <div class="specialty">Weight Loss Coach</div>
+                        <div class="rating">
+                            <span class="star">★★★★★</span>
+                            <span>(47 reviews)</span>
+                        </div>
+                        <div class="points-display">👥 250+ Students Trained</div>
+                        <div class="price">₹1000/hour</div>
+                        <div class="description">Certified nutritionist with 8+ years experience in weight loss transformations</div>
+                        <button class="btn btn-primary btn-sm">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Trainer 2 -->
+                <div class="trainer-card" onclick="openBooking('Sarah Johnson')">
+                    <div class="trainer-image">🧘</div>
+                    <div class="trainer-info">
+                        <div class="badge">🏆 Top Trainer</div>
+                        <h3>Sarah Johnson</h3>
+                        <div class="specialty">Yoga Instructor</div>
+                        <div class="rating">
+                            <span class="star">★★★★★</span>
+                            <span>(62 reviews)</span>
+                        </div>
+                        <div class="points-display">🔥 12 Week Streak</div>
+                        <div class="price">₹750/hour</div>
+                        <div class="description">Specializing in power yoga and flexibility training for all levels</div>
+                        <button class="btn btn-primary btn-sm">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Trainer 3 -->
+                <div class="trainer-card" onclick="openBooking('Mike Davis')">
+                    <div class="trainer-image">🏋️</div>
+                    <div class="trainer-info">
+                        <h3>Mike Davis</h3>
+                        <div class="specialty">Strength Training</div>
+                        <div class="rating">
+                            <span class="star">★★★★☆</span>
+                            <span>(39 reviews)</span>
+                        </div>
+                        <div class="price">₹1200/hour</div>
+                        <div class="description">Former athlete focused on building muscle and strength</div>
+                        <button class="btn btn-primary btn-sm">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Trainer 4 -->
+                <div class="trainer-card" onclick="openBooking('Emma Wilson')">
+                    <div class="trainer-image">⚡</div>
+                    <div class="trainer-info">
+                        <h3>Emma Wilson</h3>
+                        <div class="specialty">HIIT Training</div>
+                        <div class="rating">
+                            <span class="star">★★★★★</span>
+                            <span>(55 reviews)</span>
+                        </div>
+                        <div class="price">₹900/hour</div>
+                        <div class="description">High-intensity interval training specialist for cardio fitness</div>
+                        <button class="btn btn-primary btn-sm">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Trainer 5 -->
+                <div class="trainer-card" onclick="openBooking('Alex Chen')">
+                    <div class="trainer-image">🥋</div>
+                    <div class="trainer-info">
+                        <h3>Alex Chen</h3>
+                        <div class="specialty">Martial Arts</div>
+                        <div class="rating">
+                            <span class="star">★★★★★</span>
+                            <span>(44 reviews)</span>
+                        </div>
+                        <div class="price">₹1300/hour</div>
+                        <div class="description">Black belt instructor offering kickboxing and self-defense training</div>
+                        <button class="btn btn-primary btn-sm">Book Session</button>
+                    </div>
+                </div>
+
+                <!-- Trainer 6 -->
+                <div class="trainer-card" onclick="openBooking('Lisa Martinez')">
+                    <div class="trainer-image">🤸</div>
+                    <div class="trainer-info">
+                        <h3>Lisa Martinez</h3>
+                        <div class="specialty">CrossFit Coach</div>
+                        <div class="rating">
+                            <span class="star">★★★★★</span>
+                            <span>(51 reviews)</span>
+                        </div>
+                        <div class="price">₹1100/hour</div>
+                        <div class="description">Certified CrossFit L2 trainer with competitive experience</div>
+                        <button class="btn btn-primary btn-sm">Book Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="bookingTrainerName">Book Session</h2>
+                <button class="close-btn" onclick="closeBooking()">×</button>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label>Select Date</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>Select Time</label>
+                    <select>
+                        <option>9:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>2:00 PM</option>
+                        <option>3:00 PM</option>
+                        <option>4:00 PM</option>
+                        <option>5:00 PM</option>
+                        <option>6:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Session Type</label>
+                    <select>
+                        <option>One-on-one (60 min)</option>
+                        <option>Group (60 min)</option>
+                        <option>Consultation (30 min)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Special Requests</label>
+                    <textarea style="width: 100%; padding: 12px; border: 1px solid var(--gray-300); border-radius: 8px; min-height: 80px; font-family: inherit;" placeholder="Any special requirements?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><strong>Total Price: ₹1000</strong></label>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="confirmBooking()" style="width: 100%;">Confirm Booking</button>
+                <button type="button" class="btn btn-secondary" onclick="closeBooking()" style="width: 100%; margin-top: 10px;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page-section">
+        <div class="container">
+            <h2>My Dashboard 🎮</h2>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>⚡ Experience Points</h3>
+                    <div class="stat">2,450</div>
+                    <div class="stat-label">Keep training for more rewards</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>🎯 Streaks</h3>
+                    <div class="stat">15</div>
+                    <div class="stat-label">Days in a row</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>🏆 Achievements</h3>
+                    <div class="stat">8</div>
+                    <div class="stat-label">Badges earned</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>📊 Progress Level</h3>
+                    <div class="stat">Platinum</div>
+                    <div class="stat-label">Next: Diamond (500 XP needed)</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" style="margin-top: 30px;">
+                <div class="dashboard-card">
+                    <h3>📅 Upcoming Sessions</h3>
+                    <div class="stat">3</div>
+                    <div class="stat-label">Scheduled this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>✅ Completed Sessions</h3>
+                    <div class="stat">12</div>
+                    <div class="stat-label">Lifetime sessions</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>💝 Favorite Trainers</h3>
+                    <div class="stat">4</div>
+                    <div class="stat-label">Saved trainers</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>💰 Total Spent</h3>
+                    <div class="stat">₹12,000</div>
+                    <div class="stat-label">Lifetime spending</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'upcoming')">Upcoming Sessions</button>
+                <button class="tab-btn" onclick="switchTab(event, 'past')">Past Sessions</button>
+                <button class="tab-btn" onclick="switchTab(event, 'favorites')">Favorite Trainers</button>
+            </div>
+
+            <!-- Upcoming Sessions Tab -->
+            <div id="upcoming" class="tab-content active">
+                <div class="session-list">
+                    <div class="session-item">
+                        <div class="session-info">
+                            <h4>🏋️ Weight Loss Session with John Smith</h4>
+                            <p>📅 December 28, 2025 | ⏰ 10:00 AM | ⏱️ 60 min</p>
+                        </div>
+                        <div class="session-status status-upcoming">UPCOMING</div>
+                    </div>
+                    <div class="session-item">
+                        <div class="session-info">
+                            <h4>🧘 Yoga Session with Sarah Johnson</h4>
+                            <p>📅 December 30, 2025 | ⏰ 6:00 PM | ⏱️ 60 min</p>
+                        </div>
+                        <div class="session-status status-upcoming">UPCOMING</div>
+                    </div>
+                    <div class="session-item">
+                        <div class="session-info">
+                            <h4>⚡ HIIT Training with Emma Wilson</h4>
+                            <p>📅 January 3, 2026 | ⏰ 5:00 PM | ⏱️ 60 min</p>
+                        </div>
+                        <div class="session-status status-upcoming">UPCOMING</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past Sessions Tab -->
+            <div id="past" class="tab-content">
+                <div class="session-list">
+                    <div class="session-item">
+                        <div class="session-info">
+                            <h4>🏋️ Weight Loss Session with John Smith</h4>
+                            <p>📅 December 21, 2025 | ⏰ 10:00 AM | ⏱️ 60 min</p>
+                        </div>
+                        <div class="session-status status-completed">COMPLETED</div>
+                    </div>
+                    <div class="session-item">
+                        <div class="session-info">
+                            <h4>⚡ HIIT Training with Emma Wilson</h4>
+                            <p>📅 December 14, 2025 | ⏰ 5:00 PM | ⏱️ 60 min</p>
+                        </div>
+                        <div class="session-status status-completed">COMPLETED</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorites Tab -->
+            <div id="favorites" class="tab-content">
+                <div class="trainers-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+                    <div class="trainer-card">
+                        <div class="trainer-image">💪</div>
+                        <div class="trainer-info">
+                            <h3>John Smith</h3>
+                            <div class="specialty">Weight Loss</div>
+                            <div class="price">₹1000/hour</div>
+                            <button class="btn btn-primary btn-sm">Book Again</button>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <div class="trainer-image">🧘</div>
+                        <div class="trainer-info">
+                            <h3>Sarah Johnson</h3>
+                            <div class="specialty">Yoga</div>
+                            <div class="price">₹750/hour</div>
+                            <button class="btn btn-primary btn-sm">Book Again</button>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <div class="trainer-image">⚡</div>
+                        <div class="trainer-info">
+                            <h3>Emma Wilson</h3>
+                            <div class="specialty">HIIT</div>
+                            <div class="price">₹900/hour</div>
+                            <button class="btn btn-primary btn-sm">Book Again</button>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <div class="trainer-image">🏋️</div>
+                        <div class="trainer-info">
+                            <h3>Mike Davis</h3>
+                            <div class="specialty">Strength</div>
+                            <div class="price">₹1200/hour</div>
+                            <button class="btn btn-primary btn-sm">Book Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Page -->
+    <section id="chat" class="page-section">
+        <div class="container">
+            <h2>Messages</h2>
+            <div class="chat-container">
+                <!-- Chat List -->
+                <div class="chat-list">
+                    <div class="chat-item active">
+                        <div class="chat-item-name">John Smith</div>
+                        <div class="chat-item-message">Great work in the last session!</div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="chat-item-name">Sarah Johnson</div>
+                        <div class="chat-item-message">See you tomorrow at 6 PM</div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="chat-item-name">Emma Wilson</div>
+                        <div class="chat-item-message">Your HIIT training is improving 💪</div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="chat-item-name">Mike Davis</div>
+                        <div class="chat-item-message">Can we reschedule to next week?</div>
+                    </div>
+                </div>
+
+                <!-- Chat Window -->
+                <div class="chat-window">
+                    <div class="chat-header">John Smith - 💪 Weight Loss Coach</div>
+                    
+                    <div class="messages">
+                        <div class="message received">
+                            <div class="message-content">Hi! How are you doing today?</div>
+                        </div>
+                        <div class="message sent">
+                            <div class="message-content">I'm doing great! Ready for our session tomorrow</div>
+                        </div>
+                        <div class="message received">
+                            <div class="message-content">Awesome! Make sure you hydrate well before the session</div>
+                        </div>
+                        <div class="message received">
+                            <div class="message-content">Great work in the last session! You're making excellent progress</div>
+                        </div>
+                        <div class="message sent">
+                            <div class="message-content">Thank you so much! Looking forward to continuing 🙌</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input type="text" placeholder="Type a message...">
+                        <button class="btn btn-primary btn-sm">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Success Modal (hidden, shows after booking) -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <h2 style="color: var(--success); margin-bottom: 20px;">✓ Booking Confirmed!</h2>
+            <p style="margin-bottom: 20px;">Your session has been booked successfully.</p>
+            <div class="card" style="margin-bottom: 20px;">
+                <p><strong>Session Details</strong></p>
+                <p id="paymentDetails" style="font-size: 14px; color: var(--gray-600); margin: 10px 0;"></p>
+                <p style="font-size: 14px; color: var(--primary); margin: 10px 0;"><strong>Payment: ₹1000</strong></p>
+            </div>
+            <button class="btn btn-primary" onclick="closePayment()" style="width: 100%;">Done</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function openBooking(trainerName) {
+            document.getElementById('bookingTrainerName').textContent = 'Book with ' + trainerName;
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeBooking() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function confirmBooking() {
+            const modal = document.getElementById('bookingModal');
+            const name = document.getElementById('bookingTrainerName').textContent;
+            document.getElementById('paymentDetails').textContent = `Session with ${name}\nDate: December 28\nTime: 10:00 AM\nDuration: 60 min`;
+            modal.classList.remove('active');
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        function closePayment() {
+            document.getElementById('paymentModal').classList.remove('active');
+            showPage('dashboard');
+        }
+
+        function switchTab(event, tabName) {
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const bookingModal = document.getElementById('bookingModal');
+            const paymentModal = document.getElementById('paymentModal');
+            
+            if (event.target === bookingModal) {
+                bookingModal.classList.remove('active');
+            }
+            if (event.target === paymentModal) {
+                paymentModal.classList.remove('active');
+            }
+        });
+
+        // Theme Toggle (Future Implementation)
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                // TODO: Implement theme switching (Light/Dark/Auto)
+                // Save preference to localStorage
+                // Switch CSS variables based on selection
+                alert('Theme selector coming soon! Choose from: Light, Dark (current), Auto');
+            });
+        }
+    </script>
+</body>
+</html>
